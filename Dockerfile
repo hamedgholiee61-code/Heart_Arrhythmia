@@ -19,4 +19,4 @@ COPY . .
 ENV JAVA_HOME=/opt/java/openjdk
 ENV PYTHONUNBUFFERED=1
 
-CMD ["sh", "-c", "streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-10000}"]
+CMD ["sh", "-c", "streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-10000} --server.headless=true --server.enableCORS=false --server.enableXsrfProtection=false"]
