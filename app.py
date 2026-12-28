@@ -1,131 +1,52 @@
-
 import streamlit as st
 import pandas as pd
-import xml.etree.ElementTree as ET
-from collections import Counter
+from pypmml import Model
 
-st.set_page_config(
-    page_title="Heart Arrhythmia Research",
-    page_icon="❤️",
-    layout="wide"
-)
+st.set_page_config(page_title="Heart Arrhythmia", page_icon="❤️")
 
-def local_name(tag):
-    return tag.split("}")[-1]
+st.title("سامانه پژوهشی بررسی آریتمی قلبی")
+st.warning("این سامانه صرفاً پژوهشی است و ابزار تشخیص پزشکی نیست.")
 
-st.title("❤️ سامانه پژوهشی بررسی آریتمی قلبی")
+@st.cache_resource
+def load_model():
+    return Model.load("arrhythmia_C50.xml")
 
-st.warning(
-    "این سامانه صرفاً آموزشی و پژوهشی است و ابزار تشخیص پزشکی نیست."
-)
+try:
+    model = load_model()
+    st.success("مدل C5.0 با موفقیت بارگذاری شد.")
+except Exception as e:
+    st.error(f"خطای بارگذاری مدل: {e}")
+    st.stop()
 
-st.header("۱. بارگذاری داده‌ها")
+fields = [
+    "lf_hf_ratio", "qt_interval", "t_wave_inversion",
+    "p_wave_amplitude", "qrs_duration", "fasting_glucose",
+    "bmi", "pr_interval", "sdnn", "st_elevation",
+    "smoking_years", "creatinine", "hemoglobin",
+    "alt_enzyme", "blood_pressure_sys", "rr_variability",
+    "blood_pressure_dia", "heart_rate"
+]
 
-csv_file = st.file_uploader(
-    "انتخاب فایل CSV",
-    type=["csv"],
-    key="csv"
-)
+st.header("ورود اطلاعات")
+values = {}
 
-if csv_file:
+with st.form("prediction_form"):
+    for field in fields:
+        values[field] = st.number_input(
+            field,
+            value=0.0,
+            format="%.4f"
+        )
+
+    submitted = st.form_submit_button("اجرای مدل C5.0")
+
+if submitted:
     try:
-        df = pd.read_csv(csv_file)
-        st.success("فایل CSV دریافت شد.")
-        st.write("تعداد رکوردها:", len(df))
-        st.write("نام ستون‌ها:", list(df.columns))
-        st.dataframe(df.head(10))
-    except Exception as e:
-        st.error(f"خطای CSV: {e}")
+        data = pd.DataFrame([values])
+        result = model.predict(data)
 
-st.divider()
-st.header("۲. بررسی فایل مدل C5.0")
-
-xml_file = st.file_uploader(
-    "انتخاب فایل XML مدل",
-    type=["xml"],
-    key="xml"
-)
-
-if xml_file:
-
-    try:
-        xml_content = xml_file.getvalue()
-        root = ET.fromstring(xml_content)
-
-        all_elements = list(root.iter())
-
-        tags = Counter(
-            local_name(element.tag)
-            for element in all_elements
-        )
-
-        st.success("فایل XML با موفقیت بررسی شد.")
-
-        st.write("نام ریشه:", local_name(root.tag))
-        st.write("نسخه PMML:", root.attrib.get("version", "نامشخص"))
-        st.write("تعداد کل عناصر:", len(all_elements))
-
-        st.subheader("۳. عناصر موجود در مدل")
-
-        tag_report = "\n".join(
-            f"{name}: {count}"
-            for name, count in tags.most_common()
-        )
-
-        st.code(tag_report or "عنصری پیدا نشد.")
-
-        st.subheader("۴. عناصر مهم مدل")
-
-        important_names = [
-            "DataField",
-            "MiningField",
-            "OutputField",
-            "TreeModel",
-            "MiningModel",
-            "RuleSetModel",
-            "RegressionModel",
-            "Extension",
-            "PMML"
-        ]
-
-        for element in all_elements:
-            name = local_name(element.tag)
-
-            if name in important_names:
-                st.write(
-                    f"عنصر: {name}",
-                    dict(element.attrib)
-                )
-
-        st.subheader("۵. نام متغیرهای تعریف‌شده")
-
-        for element in all_elements:
-            if local_name(element.tag) in [
-                "DataField",
-                "MiningField",
-                "OutputField"
-            ]:
-                st.write(
-                    local_name(element.tag),
-                    element.attrib.get("name", "بدون نام"),
-                    element.attrib
-                )
-
-        st.download_button(
-            "دانلود گزارش عناصر XML",
-            tag_report,
-            file_name="xml_elements.txt"
-        )
+        st.subheader("خروجی واقعی مدل")
+        st.dataframe(result, use_container_width=True)
 
     except Exception as e:
-        st.error(f"خطا در بررسی XML: {e}")
-
-else:
-    st.info("فایل XML را انتخاب کنید.")
-
-st.divider()
-
-st.header("۶. وضعیت اتصال مدل")
-st.info("مدل هنوز اجرا نشده و اتصال آن در انتظار بررسی ساختار PMML است.")
-
-st.caption("Heart Arrhythmia Research Platform | Version 1.3")
+        st.error(f"خطا در اجرای پیش‌بینی: {e}")
