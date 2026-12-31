@@ -1,114 +1,29 @@
-```html
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سامانه پژوهشی بررسی آریتمی قلبی</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, sans-serif;
-      background: #f1f5f9;
-      color: #172554;
-      line-height: 1.9;
-    }
-    header {
-      background: #123b68;
-      color: white;
-      text-align: center;
-      padding: 45px 15px;
-    }
-    header h1 { margin: 0; font-size: 27px; }
-    header p { color: #dbeafe; }
-    main {
-      max-width: 850px;
-      margin: 30px auto;
-      padding: 0 16px;
-    }
-    section {
-      background: white;
-      padding: 24px;
-      margin-bottom: 20px;
-      border-radius: 14px;
-      box-shadow: 0 3px 14px #0000000c;
-    }
-    h2 { color: #14528a; font-size: 20px; }
-    .notice {
-      background: #fff7ed;
-      border-right: 4px solid #f59e0b;
-      padding: 12px;
-      border-radius: 8px;
-    }
-    .button {
-      display: inline-block;
-      background: #1769aa;
-      color: white;
-      text-decoration: none;
-      padding: 11px 22px;
-      border-radius: 8px;
-      margin: 5px;
-    }
-    .button:hover { background: #104c7e; }
-    footer {
-      text-align: center;
-      padding: 22px;
-      color: #64748b;
-    }
-  </style>
-</head>
-<body>
-
-<header>
-  <h1>❤️ سامانه پژوهشی بررسی آریتمی قلبی</h1>
-  <p>پلتفرم آموزشی تحلیل و پژوهش داده‌های قلبی</p>
-</header>
-
-<main>
-  <section>
-    <h2>معرفی سامانه</h2>
-    <p>
-      این پروژه با هدف بررسی داده‌های مرتبط با آریتمی قلبی
-      و آشنایی با کاربرد الگوریتم‌های یادگیری ماشین طراحی شده است.
-    </p>
-  </section>
-
-  <section>
-    <h2>مدل هوشمند C5.0</h2>
-    <p>
-      در این پژوهش از الگوریتم C5.0 برای طبقه‌بندی داده‌ها
-      و بررسی الگوهای مرتبط با آریتمی استفاده شده است.
-    </p>
-    <p>فرمت مدل: PMML 4.2</p>
-    <p>تعداد متغیرهای ورودی: ۱۸</p>
-    <p>متغیر هدف: arrhythmia</p>
-  </section>
-
-  <section>
-    <h2>مخزن کدهای پروژه</h2>
-    <p>برای مشاهده فایل‌ها و مستندات پروژه:</p>
-    <a class="button"
-       href="https://github.com/hamedgholiee61-code/Heart_Arrhythmia">
-       مشاهده پروژه در GitHub
-    </a>
-  </section>
-
-  <section>
-    <h2>محدودیت استفاده</h2>
-    <p class="notice">
-      این سامانه صرفاً آموزشی و پژوهشی است و ابزار تشخیص،
-      پیش‌بینی قطعی بیماری یا تصمیم‌گیری درمانی نیست.
-    </p>
-  </section>
-</main>
-
-<footer>
-  Heart Arrhythmia Research Platform
-  <br>
-  Academic Research Project
-</footer>
-
-</body>
-</html>
-```
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CardioAI | مدل چهار ویژگی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#071322,#102b43);color:#eaf4ff;font-family:Tahoma,Arial,sans-serif}main{max-width:980px;margin:auto;padding:28px 16px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}h1{margin:0 0 8px;font-size:27px}.muted{color:#9db4cb;line-height:1.9}.tag{border:1px solid #327084;border-radius:30px;padding:8px 14px;color:#5ce0eb}.panel{margin-top:20px;padding:22px;background:#102239;border:1px solid #29445f;border-radius:18px;box-shadow:0 15px 40px #0003}h2{font-size:18px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}label{display:block;color:#c8d8e8;font-size:14px;margin-bottom:8px}input{width:100%;background:#09192b;border:1px solid #385674;border-radius:10px;padding:13px;color:#fff;font-size:16px;direction:ltr;text-align:left}input:focus{outline:2px solid #36c6d8}small{display:block;color:#8fa8c0;margin-top:6px;direction:ltr;text-align:left}button{border:0;border-radius:10px;padding:13px 22px;font-weight:bold;background:#42d4e4;color:#071827;cursor:pointer;margin-top:18px;font-size:15px}.result{display:none;margin-top:18px;padding:18px;border-radius:13px;background:#0a1a2c;border:1px solid #31516d}.result h3{margin:0 0 8px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:15px}.stat{background:#0a1a2c;border:1px solid #28435e;padding:14px;border-radius:12px;color:#a8bfd5}.stat b{display:block;color:#52dbe8;font-size:23px;margin-top:7px}.warn{margin-top:16px;padding:13px;background:#352b19;border:1px solid #66512b;border-radius:10px;color:#f4d99a;line-height:1.9;font-size:13px}.error{color:#ff8995;margin-top:10px}
+</style></head><body><main>
+<header><div><h1>CardioAI</h1><div class="muted">سامانه آزمایشی پیش‌بینی آریتمی با مدل درخت تصمیم چهارویژگی</div></div><div class="tag">مدل بازآموزی‌شده</div></header>
+<section class="panel"><h2>ورود مقادیر ویژگی‌ها</h2><div class="muted">مقادیر باید از داده‌های ECG یا منبع داده معتبر برداشته شوند؛ اعداد نمونه یا حدسی وارد نکن.</div>
+<div class="grid" style="margin-top:18px">
+<div><label for="t_wave_inversion">وارونگی موج T (t_wave_inversion)</label><input id="t_wave_inversion" type="number" step="any" min="0" max="1" placeholder="0 تا 1"><small>بازه داده آموزشی: 0 تا 1</small></div>
+<div><label for="qt_interval">فاصله QT (ms)</label><input id="qt_interval" type="number" step="any" min="350" max="480" placeholder="مثلاً 420"><small>بازه داده آموزشی: 350 تا 480</small></div>
+<div><label for="lf_hf_ratio">نسبت LF/HF</label><input id="lf_hf_ratio" type="number" step="any" min="0.5" max="3" placeholder="مثلاً 1.8"><small>بازه داده آموزشی: 0.5 تا 3</small></div>
+<div><label for="p_wave_amplitude">دامنه موج P (mV)</label><input id="p_wave_amplitude" type="number" step="any" min="0.05" max="0.3" placeholder="مثلاً 0.16"><small>بازه داده آموزشی: 0.05 تا 0.3</small></div>
+</div><button id="predict">اجرای پیش‌بینی</button><div id="error" class="error"></div>
+<div class="result" id="result"><h3 id="classText"></h3><div id="probText" class="muted"></div></div></section>
+<section class="panel"><h2>ارزیابی مدل روی داده‌های کنارگذاشته‌شده</h2><div class="stats"><div class="stat">دقت روی ۲۰٪ داده تست<b>74.2%</b></div><div class="stat">تعداد داده تست<b>1,000</b></div><div class="stat">ویژگی‌های مدل<b>۴ از ۱۸</b></div></div><div class="muted" style="margin-top:14px">ماتریس اغتشاش (ترتیب کلاس‌های واقعی ۰ و ۱): [[502, 96], [162, 240]]</div>
+<div class="warn">این نسخه برای نمایش و ارزیابی پروژه دانشگاهی ساخته شده است. مدل چهارویژگی از نو روی فایل dataset(1).xlsx آموزش دیده و الگوریتم آن درخت تصمیم CART است؛ C5.0 اصلی SPSS نیست. عملکرد آن با مدل ۱۸ ویژگی یکسان فرض نمی‌شود.</div></section>
+</main><script>
+const TREE={"feature":0,"threshold":0.44529539346694946,"left":{"feature":1,"threshold":424.13063049316406,"left":{"feature":2,"threshold":1.984143614768982,"left":{"feature":3,"threshold":0.1323886588215828,"left":{"feature":1,"threshold":414.03070068359375,"left":{"leaf":true,"class":1,"probs":[0.1,0.9]},"right":{"leaf":true,"class":1,"probs":[0.4782608695652174,0.5217391304347826]}},"right":{"feature":3,"threshold":0.2081306055188179,"left":{"feature":0,"threshold":0.2822239398956299,"left":{"leaf":true,"class":0,"probs":[0.5769230769230769,0.4230769230769231]},"right":{"leaf":true,"class":0,"probs":[0.8913043478260869,0.10869565217391304]}},"right":{"leaf":true,"class":1,"probs":[0.35,0.65]}}},"right":{"feature":2,"threshold":2.199702024459839,"left":{"feature":0,"threshold":0.3494260460138321,"left":{"leaf":true,"class":1,"probs":[0.1935483870967742,0.8064516129032258]},"right":{"feature":1,"threshold":413.8194885253906,"left":{"leaf":true,"class":1,"probs":[0.3,0.7]},"right":{"leaf":true,"class":0,"probs":[0.59375,0.40625]}}},"right":{"feature":2,"threshold":2.400433301925659,"left":{"feature":1,"threshold":413.03424072265625,"left":{"leaf":true,"class":1,"probs":[0.06896551724137931,0.9310344827586207]},"right":{"leaf":true,"class":1,"probs":[0.2826086956521739,0.717391304347826]}},"right":{"feature":0,"threshold":0.3608884662389755,"left":{"leaf":true,"class":1,"probs":[0.05,0.95]},"right":{"leaf":true,"class":1,"probs":[0.0,1.0]}}}}},"right":{"feature":0,"threshold":0.40185460448265076,"left":{"feature":3,"threshold":0.18014785647392273,"left":{"feature":0,"threshold":0.305039718747139,"left":{"leaf":true,"class":1,"probs":[0.0625,0.9375]},"right":{"feature":1,"threshold":431.4430694580078,"left":{"leaf":true,"class":1,"probs":[0.4358974358974359,0.5641025641025641]},"right":{"leaf":true,"class":1,"probs":[0.1875,0.8125]}}},"right":{"feature":0,"threshold":0.31659136712551117,"left":{"feature":1,"threshold":445.18109130859375,"left":{"leaf":true,"class":1,"probs":[0.0,1.0]},"right":{"leaf":true,"class":1,"probs":[0.05,0.95]}},"right":{"feature":0,"threshold":0.3751903921365738,"left":{"leaf":true,"class":1,"probs":[0.11475409836065574,0.8852459016393442]},"right":{"leaf":true,"class":1,"probs":[0.0,1.0]}}}},"right":{"feature":2,"threshold":1.599678635597229,"left":{"leaf":true,"class":1,"probs":[0.0,1.0]},"right":{"feature":1,"threshold":437.03306579589844,"left":{"feature":2,"threshold":2.055321216583252,"left":{"leaf":true,"class":0,"probs":[0.6857142857142857,0.3142857142857143]},"right":{"leaf":true,"class":1,"probs":[0.3939393939393939,0.6060606060606061]}},"right":{"feature":2,"threshold":1.9831319451332092,"left":{"leaf":true,"class":1,"probs":[0.0,1.0]},"right":{"leaf":true,"class":1,"probs":[0.3333333333333333,0.6666666666666666]}}}}}},"right":{"feature":1,"threshold":409.72503662109375,"left":{"feature":2,"threshold":2.1125705242156982,"left":{"feature":3,"threshold":0.11790313199162483,"left":{"feature":0,"threshold":0.542056530714035,"left":{"leaf":true,"class":1,"probs":[0.3076923076923077,0.6923076923076923]},"right":{"feature":2,"threshold":1.614297866821289,"left":{"leaf":true,"class":0,"probs":[0.9583333333333334,0.041666666666666664]},"right":{"leaf":true,"class":0,"probs":[0.6470588235294118,0.35294117647058826]}}},"right":{"feature":2,"threshold":1.8742228746414185,"left":{"feature":1,"threshold":397.8787841796875,"left":{"leaf":true,"class":0,"probs":[0.991869918699187,0.008130081300813009]},"right":{"leaf":true,"class":0,"probs":[0.9532710280373832,0.04672897196261682]}},"right":{"feature":3,"threshold":0.138348288834095,"left":{"leaf":true,"class":0,"probs":[0.6,0.4]},"right":{"leaf":true,"class":0,"probs":[0.9066666666666666,0.09333333333333334]}}}},"right":{"feature":0,"threshold":0.569635808467865,"left":{"leaf":true,"class":1,"probs":[0.14285714285714285,0.8571428571428571]},"right":{"leaf":true,"class":0,"probs":[0.625,0.375]}}},"right":{"feature":1,"threshold":443.92652893066406,"left":{"feature":3,"threshold":0.16371099650859833,"left":{"feature":0,"threshold":0.6696584224700928,"left":{"feature":1,"threshold":429.4644317626953,"left":{"leaf":true,"class":0,"probs":[0.6461794019933554,0.3538205980066445]},"right":{"leaf":true,"class":1,"probs":[0.38721804511278196,0.6127819548872181]}},"right":{"feature":2,"threshold":1.5138968229293823,"left":{"leaf":true,"class":0,"probs":[0.7,0.3]},"right":{"leaf":true,"class":1,"probs":[0.19130434782608696,0.808695652173913]}}},"right":{"feature":2,"threshold":1.9712122678756714,"left":{"feature":0,"threshold":0.5397532284259796,"left":{"leaf":true,"class":0,"probs":[0.8082901554404145,0.19170984455958548]},"right":{"leaf":true,"class":0,"probs":[0.9246231155778895,0.07537688442211055]}},"right":{"feature":2,"threshold":2.2246888875961304,"left":{"leaf":true,"class":0,"probs":[0.6666666666666666,0.3333333333333333]},"right":{"leaf":true,"class":1,"probs":[0.41566265060240964,0.5843373493975904]}}}},"right":{"feature":0,"threshold":0.6934334933757782,"left":{"feature":0,"threshold":0.6516710817813873,"left":{"feature":2,"threshold":2.0644938945770264,"left":{"leaf":true,"class":1,"probs":[0.008264462809917356,0.9917355371900827]},"right":{"leaf":true,"class":1,"probs":[0.13793103448275862,0.8620689655172413]}},"right":{"leaf":true,"class":1,"probs":[0.2608695652173913,0.7391304347826086]}},"right":{"feature":3,"threshold":0.1778513863682747,"left":{"leaf":true,"class":0,"probs":[0.5151515151515151,0.48484848484848486]},"right":{"feature":0,"threshold":0.785957008600235,"left":{"leaf":true,"class":0,"probs":[0.8,0.2]},"right":{"leaf":true,"class":0,"probs":[1.0,0.0]}}}}}}};const F=["t_wave_inversion", "qt_interval", "lf_hf_ratio", "p_wave_amplitude"];
+function walk(n,x){if(n.leaf)return n;return walk(x[F[n.feature]]<=n.threshold?n.left:n.right,x)}
+document.getElementById('predict').onclick=()=>{
+ const x={},err=document.getElementById('error');err.textContent='';
+ for(const id of F){const el=document.getElementById(id),v=el.value;if(v===''){err.textContent='لطفاً هر چهار مقدار را وارد کن.';return}x[id]=Number(v);if(!Number.isFinite(x[id])){err.textContent='مقدار واردشده معتبر نیست.';return}}
+ const ranges={t_wave_inversion:[0,1],qt_interval:[350,480],lf_hf_ratio:[0.5,3],p_wave_amplitude:[0.05,0.3]};
+ for(const id of F)if(x[id]<ranges[id][0]||x[id]>ranges[id][1]){err.textContent='مقدار '+id+' خارج از بازه داده آموزشی است.';return}
+ const leaf=walk(TREE,x),p=leaf.probs[1]*100;
+ document.getElementById('classText').textContent='خروجی مدل: کلاس '+leaf.class;
+ document.getElementById('probText').textContent='احتمال برآوردشده کلاس ۱: '+p.toFixed(1)+'٪ | احتمال کلاس ۰: '+(100-p).toFixed(1)+'٪';
+ document.getElementById('result').style.display='block';
+};
+</script></body></html>
